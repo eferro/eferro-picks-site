@@ -8,7 +8,7 @@ This site showcases a handpicked selection of talks about software development, 
 
 🌐 **Visit the site**: [eferro's picks](https://eferro.github.io/eferro-picks-site/)
 
-📝 **Author's Blog**: [eferro's random stuff](https://www.eferro.net)
+📝 **Author's Website**: [Eduardo Ferro Aldama (eferro)](https://www.eferro.net)
 
 ## Tech Stack
 

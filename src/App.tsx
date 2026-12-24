@@ -29,7 +29,7 @@ function Header() {
           <div className="text-center space-y-3">
             <p>
               📚 Learn more: <a href="https://www.eferro.net/p/my-premises-about-software-development.html" className="text-blue-600 hover:text-blue-800 hover:underline">My Software Development Premises</a> | 
-              <a href="https://www.eferro.net" className="text-blue-600 hover:text-blue-800 hover:underline ml-1">Blog (eferro's random stuff)</a>
+              <a href="https://www.eferro.net" className="text-blue-600 hover:text-blue-800 hover:underline ml-1">Writing (eferro.net)</a>
             </p>
             <a
               href="https://ko-fi.com/R5R1KWPLC"

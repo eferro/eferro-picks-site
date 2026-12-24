@@ -14,7 +14,7 @@ describe('Footer', () => {
 
     renderWithRouter(<Footer />);
 
-    expect(screen.getByText(new RegExp(`©\\s*${year}\\s*Edu Ferro`, 'i'))).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`©\\s*${year}\\s*Eduardo Ferro Aldama \\(eferro\\)`, 'i'))).toBeInTheDocument();
   });
 
   it('links to the website', () => {

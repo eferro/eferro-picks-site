@@ -24,6 +24,7 @@ describe('App', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('img', { name: "eferro's picks logo" })).toBeInTheDocument();
     expect(screen.getByRole('search')).toBeInTheDocument();
-    expect(screen.getByRole('contentinfo')).toHaveTextContent('Edu Ferro');
+    expect(screen.getByRole('link', { name: 'Writing (eferro.net)' })).toHaveAttribute('href', 'https://www.eferro.net');
+    expect(screen.getByRole('contentinfo')).toHaveTextContent('Eduardo Ferro Aldama (eferro)');
   }, RENDER_TIMEOUT_MS + 5_000);
 });

@@ -4,7 +4,7 @@ export function Footer() {
       <div className="max-w-7xl 2xl:max-w-[96rem] mx-auto py-6 px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center gap-4">
           <p className="text-center text-gray-600 text-sm">
-            © {new Date().getFullYear()} Edu Ferro (eferro). All rights reserved.{' '}
+            © {new Date().getFullYear()} Eduardo Ferro Aldama (eferro). All rights reserved.{' '}
             <a 
               href="https://www.eferro.net" 
               target="_blank" 
