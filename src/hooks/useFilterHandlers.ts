@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import type { TalksFilter, TalksFilterData } from '../utils/TalksFilter';
+import type { TalkLanguage } from '../types/talks';
 import type { YearFilterData } from '../components/TalksList/YearFilter';
 
 type UpdateFilterFunction = (updates: TalksFilterData) => void;
@@ -22,6 +23,10 @@ export function useFilterHandlers(filter: TalksFilter, updateFilter: UpdateFilte
 
   const handleFormatChange = useCallback((formats: string[]) => {
     updateFilter({ formats });
+  }, [updateFilter]);
+
+  const handleLanguageChange = useCallback((language: TalkLanguage | null) => {
+    updateFilter({ language });
   }, [updateFilter]);
 
   const handleConferenceClick = useCallback((conference: string) => {
@@ -50,6 +55,7 @@ export function useFilterHandlers(filter: TalksFilter, updateFilter: UpdateFilte
     handleHasNotesClick,
     handleRatingClick,
     handleFormatChange,
+    handleLanguageChange,
     handleConferenceClick,
     handleTopicClick,
     handleYearFilterChange,

@@ -11,6 +11,7 @@ interface ActiveFiltersProps {
   onRemoveRating: () => void;
   onRemoveQuickWatch: () => void;
   onRemoveFormat: (format: string) => void;
+  onRemoveLanguage: () => void;
   onRemoveQuery: () => void;
 }
 
@@ -23,6 +24,7 @@ export function ActiveFilters({
   onRemoveRating,
   onRemoveQuickWatch,
   onRemoveFormat,
+  onRemoveLanguage,
   onRemoveQuery,
 }: ActiveFiltersProps) {
   // Check if any filters are active
@@ -33,6 +35,7 @@ export function ActiveFilters({
     filter.quickWatch ||
     filter.rating === 5 ||
     filter.formats.length > 0 ||
+    filter.language ||
     filter.query.trim() !== '';
 
   if (!hasActiveFilters) {
@@ -128,6 +131,15 @@ export function ActiveFilters({
               {fmt.charAt(0).toUpperCase() + fmt.slice(1)}
             </FilterChip>
           ))}
+        </div>
+      )}
+
+      {filter.language && (
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs sm:text-sm text-gray-500">Language:</span>
+          <FilterChip onRemove={onRemoveLanguage}>
+            {filter.language}
+          </FilterChip>
         </div>
       )}
     </div>

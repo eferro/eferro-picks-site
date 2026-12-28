@@ -11,6 +11,7 @@ import { LoadingSpinner, ErrorMessage, PageContainer, Button } from '../ui';
 
 import { SearchBox } from '../SearchBox';
 import { FormatFilter } from './FormatFilter';
+import { LanguageFilter } from './LanguageFilter';
 import { ActiveFilters } from './ActiveFilters';
 import { CategoryIndex, type CategoryData } from './CategoryIndex';
 import { RecentlyAddedTalks } from '../RecentlyAddedTalks';
@@ -30,6 +31,7 @@ export function TalksList() {
     handleHasNotesClick,
     handleRatingClick,
     handleFormatChange,
+    handleLanguageChange,
     handleConferenceClick,
     handleTopicClick,
     handleYearFilterChange,
@@ -114,6 +116,7 @@ export function TalksList() {
             onFilterChange={handleYearFilterChange}
           />
           <FormatFilter selectedFormats={filter.formats} onChange={handleFormatChange} />
+          <LanguageFilter selectedLanguage={filter.language} onChange={handleLanguageChange} />
         </div>
 
         {/* Toggle buttons - responsive layout */}
@@ -164,6 +167,7 @@ export function TalksList() {
         onRemoveRating={handleRatingClick}
         onRemoveQuickWatch={handleQuickWatchClick}
         onRemoveFormat={(format) => handleFormatChange(filter.formats.filter(f => f !== format))}
+        onRemoveLanguage={() => handleLanguageChange(null)}
         onRemoveQuery={() => updateFilter({ query: '' })}
       />
 

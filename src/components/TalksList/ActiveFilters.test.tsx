@@ -12,6 +12,7 @@ const mockHandlers = {
   onRemoveRating: vi.fn(),
   onRemoveQuickWatch: vi.fn(),
   onRemoveFormat: vi.fn(),
+  onRemoveLanguage: vi.fn(),
   onRemoveQuery: vi.fn(),
 };
 
@@ -264,6 +265,21 @@ describe('ActiveFilters', () => {
     fireEvent.click(screen.getByRole('button', { name: /^Podcast\s*×$/ }));
 
     expect(mockHandlers.onRemoveFormat).toHaveBeenCalledWith('podcast');
+  });
+
+  it('renders the language filter with remove button', () => {
+    render(
+      <ActiveFilters
+        filter={new TalksFilter({ language: 'Spanish' })}
+        yearFilter={null}
+        {...mockHandlers}
+      />
+    );
+
+    expect(screen.getByText('Language:')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /^Spanish\s*×$/ }));
+
+    expect(mockHandlers.onRemoveLanguage).toHaveBeenCalledTimes(1);
   });
 
   it('renders multiple active filters together', () => {

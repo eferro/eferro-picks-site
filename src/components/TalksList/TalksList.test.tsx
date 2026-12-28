@@ -255,6 +255,40 @@ describe('TalksList', () => {
     });
   });
 
+  describe('Language filter', () => {
+    beforeEach(() => {
+      givenTalks([
+        createTalk({ id: '1', title: 'An English talk', language: 'English' }),
+        createTalk({ id: '2', title: 'Una charla', language: 'Spanish' }),
+      ]);
+    });
+
+    it('lists talks in every language by default', () => {
+      renderTalksList();
+
+      expect(listedTitles()).toEqual(['An English talk', 'Una charla']);
+    });
+
+    it('lists only the talks in the chosen language and stores it in the URL', async () => {
+      renderTalksList();
+
+      fireEvent.click(screen.getByRole('button', { name: 'Language' }));
+      fireEvent.click(await screen.findByRole('menuitem', { name: 'Spanish' }));
+
+      expect(currentParams().toString()).toBe('language=Spanish');
+      expect(listedTitles()).toEqual(['Una charla']);
+    });
+
+    it('lists every talk again when the language chip is removed', () => {
+      renderTalksList('language=Spanish');
+
+      fireEvent.click(screen.getByRole('button', { name: /^Spanish\s*×$/ }));
+
+      expect(currentParams().toString()).toBe('');
+      expect(listedTitles()).toEqual(['An English talk', 'Una charla']);
+    });
+  });
+
   describe('Year filter', () => {
     afterEach(() => {
       vi.useRealTimers();

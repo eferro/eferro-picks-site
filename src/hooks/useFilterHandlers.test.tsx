@@ -83,6 +83,18 @@ describe('useFilterHandlers', () => {
     });
   });
 
+  describe('handleLanguageChange', () => {
+    it.each(['Spanish', null] as const)('updates language to %s', (language) => {
+      const { result } = renderHook(() => useFilterHandlers(new TalksFilter(), mockUpdateFilter));
+
+      act(() => {
+        result.current.handleLanguageChange(language);
+      });
+
+      expect(mockUpdateFilter).toHaveBeenCalledWith({ language });
+    });
+  });
+
   describe('handleTopicClick', () => {
     it('sets query to the topic when a different query is active', () => {
       const filter = new TalksFilter({ query: 'something else' });
@@ -222,6 +234,7 @@ describe('useFilterHandlers', () => {
       expect(firstResult.handleHasNotesClick).toBe(secondResult.handleHasNotesClick);
       expect(firstResult.handleRatingClick).toBe(secondResult.handleRatingClick);
       expect(firstResult.handleFormatChange).toBe(secondResult.handleFormatChange);
+      expect(firstResult.handleLanguageChange).toBe(secondResult.handleLanguageChange);
       expect(firstResult.handleConferenceClick).toBe(secondResult.handleConferenceClick);
       expect(firstResult.handleYearFilterChange).toBe(secondResult.handleYearFilterChange);
       expect(firstResult.handleTopicClick).toBe(secondResult.handleTopicClick);

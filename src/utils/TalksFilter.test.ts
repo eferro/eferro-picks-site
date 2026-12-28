@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { TalksFilter, TalksFilterData } from './TalksFilter';
 import { createTalk, FIXED_TEST_YEAR, createTestYear, createBoundaryYearTalks } from '../test/builders';
-import type { Talk } from '../types/talks';
+import type { Talk, TalkLanguage } from '../types/talks';
 
 const ids = (talks: Talk[]): string[] => talks.map(t => t.id);
 
@@ -87,6 +87,18 @@ describe('TalksFilter', () => {
         ['format=', []],
       ])('%s -> %j', (params, expected) => {
         expect(TalksFilter.fromUrlParams(params).formats).toEqual(expected);
+      });
+    });
+
+    describe('language', () => {
+      it.each([
+        ['language=Spanish', 'Spanish'],
+        ['language=English', 'English'],
+        ['language=Klingon', null],
+        ['language=', null],
+        ['', null],
+      ])('"%s" -> %s', (params, expected) => {
+        expect(TalksFilter.fromUrlParams(params).language).toBe(expected);
       });
     });
 
@@ -201,6 +213,7 @@ describe('TalksFilter', () => {
       'format=podcast',
       'format=talk%2Cpodcast',
       'quickWatch=true',
+      'language=Spanish',
       'yearType=after&year=2020&conference=XP&hasNotes=true&rating=5&query=tdd&format=talk&quickWatch=true',
     ])('preserves "%s"', (params) => {
       expect(TalksFilter.fromUrlParams(params).toParams()).toBe(params);
@@ -235,6 +248,7 @@ describe('TalksFilter', () => {
       ['query', { query: 'test query' }],
       ['formats', { formats: ['podcast'] }],
       ['quickWatch', { quickWatch: true }],
+      ['language', { language: 'Spanish' }],
       ['several fields', { year: 2023, yearType: 'specific', conference: 'Test', hasNotes: true }],
     ])('is not empty when %s is set', (_name, data) => {
       expect(new TalksFilter(data).isEmpty()).toBe(false);
@@ -520,6 +534,22 @@ describe('TalksFilter', () => {
       });
     });
 
+    describe('language', () => {
+      const talks = [
+        createTalk({ id: 'english', language: 'English' }),
+        createTalk({ id: 'spanish', language: 'Spanish' }),
+        createTalk({ id: 'undefined', language: undefined }),
+      ];
+
+      it.each<[TalkLanguage | null, string[]]>([
+        ['Spanish', ['spanish']],
+        ['English', ['english', 'undefined']], // missing language defaults to English
+        [null, ['english', 'spanish', 'undefined']],
+      ])('language %s keeps %j', (language, expectedIds) => {
+        expect(ids(new TalksFilter({ language }).filter(talks))).toEqual(expectedIds);
+      });
+    });
+
     describe('quickWatch (under 15 minutes)', () => {
       it.each([
         [0, false],
@@ -553,6 +583,7 @@ describe('TalksFilter', () => {
         rating: 5,
         format: 'article',
         duration: 600,
+        language: 'Spanish',
       });
       const allCriteria: TalksFilterData = {
         yearType: 'specific',
@@ -562,6 +593,7 @@ describe('TalksFilter', () => {
         rating: 5,
         formats: ['article'],
         quickWatch: true,
+        language: 'Spanish',
         query: 'Domain Eric patterns',
       };
 
@@ -575,6 +607,7 @@ describe('TalksFilter', () => {
         ['notes', { notes: '' }],
         ['rating', { rating: 4 }],
         ['format', { format: 'podcast' }],
+        ['language', { language: 'English' }],
         ['duration', { duration: 3600 }],
         ['query', { title: 'Test Talk', speakers: ['Someone'] }],
       ])('rejects a talk failing only the %s criterion', (_name, change) => {

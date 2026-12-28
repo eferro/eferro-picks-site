@@ -49,6 +49,7 @@ describe('mergeParams', () => {
       query: 'tdd',
       formats: ['podcast'],
       quickWatch: true,
+      language: 'Spanish',
     });
     const current = new URLSearchParams(`${fullFilter.toParams()}&extra=kept`);
 

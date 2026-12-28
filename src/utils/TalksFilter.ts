@@ -1,4 +1,4 @@
-import { Talk } from "../types/talks";
+import { TALK_LANGUAGES, type Talk, type TalkLanguage } from "../types/talks";
 import { hasMeaningfulNotes } from "./talks";
 import { normalizeText } from "./normalizeText";
 
@@ -48,6 +48,7 @@ export interface TalksFilterData {
   query?: string;
   formats?: string[];
   quickWatch?: boolean;
+  language?: TalkLanguage | null;
   _testCurrentYear?: number; // For deterministic testing - injects "now"
 }
 
@@ -62,6 +63,7 @@ export class TalksFilter {
   readonly query: string;
   readonly formats: string[];
   readonly quickWatch: boolean;
+  readonly language: TalkLanguage | null;
   private readonly _testCurrentYear?: number;
 
   constructor({
@@ -75,6 +77,7 @@ export class TalksFilter {
     query = '',
     formats = [],
     quickWatch = false,
+    language = null,
     _testCurrentYear,
   }: TalksFilterData = {}) {
     this.year = year;
@@ -87,6 +90,7 @@ export class TalksFilter {
     this.query = query || '';
     this.formats = formats;
     this.quickWatch = quickWatch;
+    this.language = language;
     this._testCurrentYear = _testCurrentYear;
   }
 
@@ -142,6 +146,9 @@ export class TalksFilter {
     if (this.quickWatch) {
       params.set('quickWatch', 'true');
     }
+    if (this.language) {
+      params.set('language', this.language);
+    }
     return params.toString();
   }
 
@@ -157,6 +164,7 @@ export class TalksFilter {
       const formatMatch =
         this.formats.length === 0 || this.formats.includes(talk.format ?? 'talk');
       const quickWatchMatch = !this.quickWatch || (talk.duration > 0 && talk.duration < 900);
+      const languageMatch = !this.language || (talk.language ?? 'English') === this.language;
       const ratingMatch = this.rating === null || talk.rating === this.rating;
       return (
         yearMatch &&
@@ -167,6 +175,7 @@ export class TalksFilter {
         notesMatch &&
         formatMatch &&
         quickWatchMatch &&
+        languageMatch &&
         ratingMatch
       );
     });
@@ -187,7 +196,8 @@ export class TalksFilter {
       this.rating === null &&
       this.query.trim() === '' &&
       this.formats.length === 0 &&
-      !this.quickWatch
+      !this.quickWatch &&
+      this.language === null
     );
   }
 
@@ -201,6 +211,7 @@ export class TalksFilter {
     const ratingParam = searchParams.get('rating');
     const formatParam = searchParams.get('format');
     const quickWatchParam = searchParams.get('quickWatch');
+    const languageParam = searchParams.get('language');
 
     // Migrate legacy author/topics params to unified query
     const queryTerms: string[] = [];
@@ -232,6 +243,7 @@ export class TalksFilter {
       conference: conference || null,
       hasNotes: hasNotesParam === 'true',
       quickWatch: quickWatchParam === 'true',
+      language: TALK_LANGUAGES.find(language => language === languageParam) ?? null,
       rating: parseValidInt(ratingParam),
       query: queryTerms.length > 0 ? queryTerms.join(' ') : '',
       formats:

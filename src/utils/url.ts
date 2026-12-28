@@ -8,7 +8,8 @@ export const TALKS_FILTER_KEYS = [
   'rating',
   'query',
   'format',
-  'quickWatch'
+  'quickWatch',
+  'language'
 ] as const;
 
 export function mergeParams(
