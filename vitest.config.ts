@@ -22,14 +22,9 @@ export default defineConfig({
     
     // Performance optimizations
     pool: 'forks',
-    poolOptions: {
-      forks: {
-        singleFork: true,
-        // Each test file gets a fresh module registry so per-file vi.mock
-        // factories cannot leak into other files
-        isolate: true,
-      }
-    },
+    // Each test file gets a fresh module registry so per-file vi.mock
+    // factories cannot leak into other files
+    isolate: true,
 
     // Random order surfaces hidden dependencies between tests and files.
     // Reproduce a failing run with: npx vitest run --sequence.seed=<seed>
