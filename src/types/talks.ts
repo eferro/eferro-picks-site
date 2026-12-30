@@ -14,7 +14,7 @@ export interface Talk {
   year?: number;  // Optional field for the talk's year
   conference_name?: string;  // Optional field for conference name
   format?: 'talk' | 'podcast' | 'article';
-  language?: TalkLanguage;  // Spoken language; missing means English
+  language: TalkLanguage;  // Spoken language, required (src/talksData.test.ts checks the data)
   blog_url?: string;
   registered_at?: string;  // Optional field for when the talk was added to the collection
   rating?: number;  // Optional field for talk rating (1-5 stars)

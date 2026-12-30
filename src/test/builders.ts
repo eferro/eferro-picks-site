@@ -17,6 +17,7 @@ export const mockTalk: Talk = {
   description: 'Test description',
   notes: undefined,
   format: 'talk',
+  language: 'English',
   registered_at: '2023-01-01T00:00:00Z',
   rating: undefined
 };

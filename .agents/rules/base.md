@@ -620,7 +620,7 @@ make help                # Show all available targets
 - **Year**: Complex year filtering (specific, before, after, last2, last5)
 - **Has Notes**: Filter talks that have meaningful notes
 - **Rating**: Filter by 5-star rating
-- **Language**: Filter by spoken language (English, Spanish); missing means English
+- **Language**: Filter by spoken language (English, Spanish); required in every talk
 - **Query**: Text search in talk titles
 
 ### Key Components

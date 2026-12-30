@@ -164,7 +164,7 @@ export class TalksFilter {
       const formatMatch =
         this.formats.length === 0 || this.formats.includes(talk.format ?? 'talk');
       const quickWatchMatch = !this.quickWatch || (talk.duration > 0 && talk.duration < 900);
-      const languageMatch = !this.language || (talk.language ?? 'English') === this.language;
+      const languageMatch = !this.language || talk.language === this.language;
       const ratingMatch = this.rating === null || talk.rating === this.rating;
       return (
         yearMatch &&

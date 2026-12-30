@@ -538,13 +538,12 @@ describe('TalksFilter', () => {
       const talks = [
         createTalk({ id: 'english', language: 'English' }),
         createTalk({ id: 'spanish', language: 'Spanish' }),
-        createTalk({ id: 'undefined', language: undefined }),
       ];
 
       it.each<[TalkLanguage | null, string[]]>([
         ['Spanish', ['spanish']],
-        ['English', ['english', 'undefined']], // missing language defaults to English
-        [null, ['english', 'spanish', 'undefined']],
+        ['English', ['english']],
+        [null, ['english', 'spanish']],
       ])('language %s keeps %j', (language, expectedIds) => {
         expect(ids(new TalksFilter({ language }).filter(talks))).toEqual(expectedIds);
       });
